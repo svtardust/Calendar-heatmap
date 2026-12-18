@@ -57,9 +57,8 @@ async function addOpenView(evt: MouseEvent) {
   const menu = new Menu('Calendar-heatmap');
   // 加载图区
   menu.addItem({ element: await viewElement() });
-  // 修改图区背景色 0亮色，1 暗色
-  // @ts-ignore
-  document.getElementById('openViewElement').parentElement.style.backgroundColor = `${siyuan.config.appearance.mode === 0 ? '#FFFFFF' : '#0D1117'}`;
+  // 与热力图内容使用相同的主题背景，避免自定义主题出现色边。
+  document.getElementById('openViewElement').parentElement.style.backgroundColor = 'var(--b3-theme-background)';
   // 此处解决与某些主题不适配问题
   document.getElementById('openViewElement').parentElement.style.height = 'auto';
   // 取消小手图标
